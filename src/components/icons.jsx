@@ -1,4 +1,3 @@
-// Small inline icons; they inherit color and size from the text around them.
 const Icon = ({ children, size = 20 }) => (
   <svg
     width={size}
