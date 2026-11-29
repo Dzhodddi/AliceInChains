@@ -1,0 +1,77 @@
+@use '../styles/tokens' as *;
+
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  margin: 2.5rem 0 0;
+}
+
+.pages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.page,
+.step {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0 0.75rem;
+  border: 0;
+  background: none;
+  color: var(--basalt);
+  cursor: pointer;
+}
+
+.page {
+  font-family: var(--font-display);
+  font-size: var(--step--1);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+
+  &:hover {
+    box-shadow: inset 0 -2px 0 var(--basalt-soft);
+  }
+
+  &[aria-current='page'] {
+    background: var(--basalt);
+    color: var(--mist);
+    box-shadow: inset 0 -3px 0 var(--sodium);
+    cursor: default;
+  }
+}
+
+.step {
+  &:hover:not(:disabled) {
+    color: var(--sound);
+  }
+
+  &:disabled {
+    color: var(--text-muted);
+    opacity: 0.5;
+    cursor: default;
+  }
+}
+
+.gap {
+  display: inline-flex;
+  align-items: center;
+  min-width: 1.5rem;
+  justify-content: center;
+  color: var(--text-muted);
+}
+
+@include below($bp-menu) {
+  .stepText {
+    @include visually-hidden;
+  }
+}

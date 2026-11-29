@@ -1,0 +1,80 @@
+@use '../styles/tokens' as *;
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 1rem 1.5rem;
+  margin: 2rem 0 0;
+}
+
+.field {
+  display: grid;
+  gap: 0.3rem;
+  min-width: 0;
+
+  label {
+    font-size: var(--step--1);
+    color: var(--text-muted);
+  }
+
+  input,
+  select {
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0.4rem 0.75rem;
+    border: 0;
+    border-bottom: 2px solid var(--basalt);
+    border-radius: 0;
+    background: var(--mist);
+    color: var(--text);
+    font: inherit;
+
+    &:hover {
+      background: #fff;
+    }
+  }
+
+  input::placeholder {
+    color: var(--text-muted);
+    opacity: 0.8;
+  }
+}
+
+.field {
+  flex: 0 1 13rem;
+}
+
+.search {
+  flex: 1 1 18rem;
+  max-width: 32rem;
+}
+
+.select {
+  position: relative;
+
+  select {
+    appearance: none;
+    padding-right: 2.5rem;
+    cursor: pointer;
+  }
+
+  svg {
+    position: absolute;
+    top: 50%;
+    right: 0.75rem;
+    translate: 0 -50%;
+    pointer-events: none;
+  }
+}
+
+@include below($bp-menu) {
+  .field {
+    flex: 1 1 9rem;
+  }
+
+  .search {
+    flex-basis: 100%;
+    max-width: none;
+  }
+}
