@@ -19,7 +19,6 @@
   }
 }
 
-// stays in place while the content block scrolls (task requirement)
 .top {
   position: relative;
   z-index: 20;
@@ -32,8 +31,6 @@
   overflow-x: clip;
   overflow-y: auto;
   overscroll-behavior: contain;
-  // space for the scrollbar is kept from the start, so content arriving later
-  // doesn't push the column sideways
   scrollbar-gutter: stable;
 
   &:focus {
@@ -43,8 +40,6 @@
 
 .inner {
   flex: 1 0 auto;
-  // at least a full screen tall, so the footer starts below the fold and
-  // loaded content never pushes visible things down (layout shift)
   min-height: 100%;
   width: 100%;
   max-width: var(--content-width);
