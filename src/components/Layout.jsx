@@ -10,7 +10,6 @@ function Layout() {
   const { pathname } = useLocation()
   const contentRef = useRef(null)
 
-  // the content block is the scroll container, not the window
   useEffect(() => {
     contentRef.current?.scrollTo(0, 0)
   }, [pathname])
