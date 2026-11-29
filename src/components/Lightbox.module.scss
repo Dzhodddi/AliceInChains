@@ -27,7 +27,7 @@
 
 .bar {
   display: flex;
-  flex-direction: row-reverse; // close button is first in the DOM, shown on the right
+  flex-direction: row-reverse;
   align-items: center;
   justify-content: space-between;
   padding: 8px var(--gutter);
@@ -53,7 +53,7 @@
   padding: 0 var(--gutter);
 
   @include above($bp-menu) {
-    padding: 0 72px; // room for the side arrows
+    padding: 0 72px;
   }
 }
 
