@@ -1,29 +1,38 @@
-import { NavLink, Outlet } from 'react-router'
-
-const links = [
-  { to: '/', label: 'Головна' },
-  { to: '/history', label: 'Історія' },
-  { to: '/members', label: 'Учасники' },
-  { to: '/discography', label: 'Дискографія' },
-  { to: '/gallery', label: 'Галерея' },
-]
+import { useEffect, useRef } from 'react'
+import { Outlet, useLocation } from 'react-router'
+import { navigation } from '../navigation.js'
+import HeroSlider from './HeroSlider.jsx'
+import MainMenu from './MainMenu.jsx'
+import Breadcrumbs from './Breadcrumbs.jsx'
+import styles from './Layout.module.scss'
 
 function Layout() {
+  const { pathname } = useLocation()
+  const contentRef = useRef(null)
+
+  useEffect(() => {
+    contentRef.current?.scrollTo(0, 0)
+  }, [pathname])
+
   return (
     <>
-      <header>
-        <NavLink to="/">Alice in Chains</NavLink>
-        <nav>
-          {links.map((link) => (
-            <NavLink key={link.to} to={link.to} end={link.to === '/'}>
-              {link.label}
-            </NavLink>
-          ))}
-        </nav>
+      <a href="#content" className={styles.skip}>
+        Перейти до вмісту
+      </a>
+
+      <header className={styles.top}>
+        <HeroSlider />
+        <MainMenu items={navigation} />
       </header>
 
-      <main>
-        <Outlet />
+      <main id="content" ref={contentRef} className={styles.content} tabIndex={-1}>
+        <div className={styles.inner}>
+          <Breadcrumbs />
+          <Outlet />
+        </div>
+        <footer className={styles.footer}>
+          <p>Неофіційний фан-сайт Alice in Chains. Фото з Wikimedia Commons під вільними ліцензіями.</p>
+        </footer>
       </main>
     </>
   )

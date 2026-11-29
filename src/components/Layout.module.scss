@@ -1,0 +1,65 @@
+@use '../styles/tokens' as *;
+
+.skip {
+  @include visually-hidden;
+
+  &:focus {
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    z-index: 100;
+    width: auto;
+    height: auto;
+    margin: 0;
+    padding: 0.6rem 1rem;
+    clip-path: none;
+    background: var(--sodium);
+    color: var(--basalt);
+    font-weight: 600;
+  }
+}
+
+.top {
+  position: relative;
+  z-index: 20;
+  background: var(--basalt);
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  overflow-x: clip;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+
+  &:focus {
+    outline: none;
+  }
+}
+
+.inner {
+  flex: 1 0 auto;
+  min-height: 100%;
+  width: 100%;
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 1.25rem var(--gutter) 3rem;
+
+  @include above($bp-menu) {
+    padding-top: 1.75rem;
+    padding-bottom: 4rem;
+  }
+}
+
+.footer {
+  border-top: 1px solid rgb(38 48 51 / 0.15);
+  font-size: var(--step--1);
+  color: var(--text-muted);
+
+  p {
+    max-width: var(--content-width);
+    margin: 0 auto;
+    padding: 1.25rem var(--gutter);
+  }
+}
