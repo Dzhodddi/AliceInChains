@@ -25,6 +25,11 @@ function decodeSegment(segment) {
   }
 }
 
+const humanize = (slug) => {
+  const text = slug.replaceAll('-', ' ')
+  return text.charAt(0).toLocaleUpperCase('uk') + text.slice(1)
+}
+
 export function findTrail(pathname, items = navigation, parents = []) {
   for (const item of items) {
     if (item.children) {
@@ -38,7 +43,7 @@ export function findTrail(pathname, items = navigation, parents = []) {
       const rest = pathname.slice(item.path.length + 1)
       if (!rest) return [...parents, item]
       const label = rest.includes('/') ? null : decodeSegment(rest)
-      if (label) return [...parents, item, { label }]
+      if (label) return [...parents, item, { label: humanize(label) }]
     }
   }
   return null
