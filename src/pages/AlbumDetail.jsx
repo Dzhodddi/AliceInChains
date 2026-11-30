@@ -1,8 +1,83 @@
-import { useParams } from 'react-router'
+import { Link, useParams } from 'react-router'
+import useJson from '../hooks/useJson.js'
+import { useBreadcrumbLabel } from '../breadcrumbLabel.js'
+import AlbumCover from '../components/AlbumCover.jsx'
+import { ALBUM_TYPES } from '../albumTypes.js'
+import NotFound from './NotFound.jsx'
+import styles from './AlbumDetail.module.scss'
+
+const fullDate = new Intl.DateTimeFormat('uk', { day: 'numeric', month: 'long', year: 'numeric' })
+
+function formatDate(date) {
+  const [year, month, day] = date.split('-').map(Number)
+  return fullDate.format(new Date(year, month - 1, day))
+}
 
 function AlbumDetail() {
   const { id } = useParams()
-  return <h1>Альбом: {id}</h1>
+  const { data: albums, loading, error } = useJson('/data/albums.json')
+  const album = albums?.find((item) => item.id === id)
+  useBreadcrumbLabel(album?.title)
+
+  if (loading) return <p role="status">Завантажуємо альбом…</p>
+  if (error) {
+    return (
+      <p role="alert">
+        Не вдалося завантажити альбом ({error.message}). Перевірте з’єднання й оновіть сторінку.
+      </p>
+    )
+  }
+  if (!album) return <NotFound />
+
+  return (
+    <article className={styles.album}>
+      <AlbumCover album={album} className={styles.cover} />
+
+      <div className={styles.info}>
+        <p className={styles.type}>{ALBUM_TYPES[album.type]}</p>
+        <h1 className={styles.title} lang="en">
+          {album.title}
+        </h1>
+
+        <dl className={styles.facts}>
+          <dt>Дата виходу</dt>
+          <dd>
+            <time dateTime={album.releaseDate}>{formatDate(album.releaseDate)}</time>
+          </dd>
+          <dt>Лейбл</dt>
+          <dd>{album.label}</dd>
+          <dt>{album.producers.length > 1 ? 'Продюсери' : 'Продюсер'}</dt>
+          <dd>{album.producers.join(', ')}</dd>
+          <dt>Тривалість</dt>
+          <dd>{album.length}</dd>
+        </dl>
+
+        <p className={styles.description}>{album.description}</p>
+      </div>
+
+      <section className={styles.tracks} aria-labelledby="tracklist">
+        <h2 id="tracklist">Треки</h2>
+        <ol className={styles.tracklist}>
+          {album.tracks.map((track) => (
+            <li key={track.n} className={styles.track}>
+              <span className={styles.number}>{track.n}</span>
+              <span className={styles.trackTitle}>
+                <span lang="en">{track.title}</span>
+                {(track.note || track.hidden) && (
+                  <span className={styles.note}>{track.note ?? 'прихований трек'}</span>
+                )}
+              </span>
+              <span className={styles.duration}>{track.duration}</span>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <Link to="/discography" className={styles.back}>
+        Уся дискографія
+      </Link>
+    </article>
+  )
 }
 
 export default AlbumDetail

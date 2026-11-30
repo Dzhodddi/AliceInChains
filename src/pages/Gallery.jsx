@@ -3,7 +3,7 @@ import useJson from '../hooks/useJson.js'
 import useListControls from '../hooks/useListControls.js'
 import Lightbox from '../components/Lightbox.jsx'
 import Pagination from '../components/Pagination.jsx'
-import { ListToolbar, SearchField, SelectField } from '../components/ListToolbar.jsx'
+import { ListSummary, ListToolbar, SearchField, SelectField } from '../components/ListToolbar.jsx'
 import styles from './Gallery.module.scss'
 
 const EAGER_TILES = 1
@@ -64,18 +64,16 @@ function Gallery() {
             <SelectField label="Порядок" value={list.sort} onChange={list.setSort} options={SORT_OPTIONS} />
           </ListToolbar>
 
-          <div ref={resultsRef} className={styles.summary} tabIndex={-1}>
-            <p role="status">
-              {list.results.length > 0
+          <ListSummary
+            ref={resultsRef}
+            text={
+              list.results.length > 0
                 ? `Знайдено ${list.results.length} фото`
-                : 'Немає фото за цим запитом. Спробуйте інше слово або інший рік.'}
-            </p>
-            {list.isFiltered && (
-              <button type="button" className={styles.reset} onClick={list.reset}>
-                Скинути пошук і фільтри
-              </button>
-            )}
-          </div>
+                : 'Немає фото за цим запитом. Спробуйте інше слово або інший рік.'
+            }
+            isFiltered={list.isFiltered}
+            onReset={list.reset}
+          />
 
           <ul className={styles.grid} data-stale={list.isStale}>
             {list.pageItems.map((photo, i) => (

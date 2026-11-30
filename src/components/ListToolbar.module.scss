@@ -68,6 +68,39 @@
   }
 }
 
+.summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 1.25rem;
+  margin: 1.5rem 0 0;
+  scroll-margin-top: 1rem;
+
+  &:focus {
+    outline: none;
+  }
+
+  p {
+    margin: 0;
+    color: var(--text-muted);
+  }
+}
+
+.reset {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--sound);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+
+  &:hover {
+    text-decoration-thickness: 2px;
+  }
+}
+
 @include below($bp-menu) {
   .field {
     flex: 1 1 9rem;

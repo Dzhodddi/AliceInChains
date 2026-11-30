@@ -28,6 +28,19 @@ export function SearchField({ label, value, onChange, placeholder }) {
   )
 }
 
+export function ListSummary({ ref, text, isFiltered, onReset }) {
+  return (
+    <div ref={ref} className={styles.summary} tabIndex={-1}>
+      <p role="status">{text}</p>
+      {isFiltered && (
+        <button type="button" className={styles.reset} onClick={onReset}>
+          Скинути пошук і фільтри
+        </button>
+      )}
+    </div>
+  )
+}
+
 export function SelectField({ label, value, onChange, options }) {
   const id = useId()
   return (

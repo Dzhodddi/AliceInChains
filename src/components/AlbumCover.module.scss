@@ -1,0 +1,66 @@
+.cover {
+  container-type: inline-size;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  aspect-ratio: 1;
+  padding: 7%;
+  overflow: hidden;
+  border-radius: 2px;
+  background:
+    radial-gradient(circle at 85% 20%, rgb(255 255 255 / 0.1), transparent 55%),
+    var(--cover-bg);
+  color: var(--cover-fg);
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  gap: 1em;
+  font-size: max(0.7rem, 5.5cqi);
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.year {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.band {
+  opacity: 0.75;
+}
+
+.title {
+  align-self: end;
+  font-family: var(--font-display);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  overflow-wrap: break-word;
+  hyphens: auto;
+
+  &::before {
+    content: '';
+    display: block;
+    width: 30cqi;
+    height: 2.5cqi;
+    margin-bottom: 5cqi;
+    background: var(--cover-accent);
+  }
+
+  &[data-size='short'] {
+    font-size: 19cqi;
+  }
+
+  &[data-size='medium'] {
+    font-size: 12.5cqi;
+  }
+
+  &[data-size='long'] {
+    font-size: 10cqi;
+    line-height: 1.02;
+  }
+}

@@ -8,7 +8,7 @@
     "label": "Columbia",
     "producers": ["Dave Jerden"],
     "length": "54:02",
-    "cover": "/img/albums/facelift.jpg",
+    "colors": { "bg": "#b8642a", "fg": "#1f1410", "accent": "#f2d07a" },
     "description": "Дебютний альбом. Завдяки синглу «Man in the Box», який часто крутили на MTV, став першою грандж-платівкою із золотим статусом RIAA.",
     "tracks": [
       { "n": 1, "title": "We Die Young", "duration": "2:32" },
@@ -34,7 +34,7 @@
     "label": "Columbia",
     "producers": ["Alice in Chains", "Rick Parashar"],
     "length": "20:49",
-    "cover": "/img/albums/sap.jpg",
+    "colors": { "bg": "#8c9a7b", "fg": "#1d2219", "accent": "#f1efe4" },
     "description": "Акустичний міні-альбом, що показав спокійніший бік гурту. У записі «Right Turn» взяли участь Кріс Корнелл і Марк Арм; цей склад назвали Alice Mudgarden.",
     "tracks": [
       { "n": 1, "title": "Brother", "duration": "4:27" },
@@ -53,7 +53,7 @@
     "label": "Columbia",
     "producers": ["Dave Jerden", "Rick Parashar", "Alice in Chains"],
     "length": "57:37",
-    "cover": "/img/albums/dirt.jpg",
+    "colors": { "bg": "#cdb08a", "fg": "#2a1e14", "accent": "#7a2e1c" },
     "description": "Найвідоміший і найтемніший альбом гурту: пісні про залежність, війну та смерть. Сюди увійшли «Would?», «Rooster», «Them Bones» і «Down in a Hole».",
     "tracks": [
       { "n": 1, "title": "Them Bones", "duration": "2:30" },
@@ -80,7 +80,7 @@
     "label": "Columbia",
     "producers": ["Alice in Chains"],
     "length": "30:49",
-    "cover": "/img/albums/jar-of-flies.jpg",
+    "colors": { "bg": "#2f2a1f", "fg": "#f0c75e", "accent": "#9c6b2e" },
     "description": "Акустичний EP, записаний приблизно за тиждень. Став першим EP в історії, що дебютував на 1-му місці Billboard 200. Перший запис із Майком Айнезом.",
     "tracks": [
       { "n": 1, "title": "Rotten Apple", "duration": "6:58" },
@@ -101,7 +101,7 @@
     "label": "Columbia",
     "producers": ["Toby Wright", "Alice in Chains"],
     "length": "64:47",
-    "cover": "/img/albums/alice-in-chains.jpg",
+    "colors": { "bg": "#5d4a63", "fg": "#f0e6dc", "accent": "#c9a35c" },
     "description": "Третій студійний альбом, через обкладинку відомий як «Tripod». Останній студійний запис із Лейном Стейлі. Дебютував на 1-му місці Billboard 200.",
     "tracks": [
       { "n": 1, "title": "Grind", "duration": "4:44" },
@@ -127,7 +127,7 @@
     "label": "Columbia",
     "producers": ["Toby Wright", "Alice in Chains"],
     "length": "71:26",
-    "cover": "/img/albums/unplugged.jpg",
+    "colors": { "bg": "#151515", "fg": "#eeeeea", "accent": "#8a8a86" },
     "description": "Акустичний концерт, записаний 10 квітня 1996 року в театрі Majestic у Брукліні. Один з останніх виступів Лейна Стейлі з гуртом.",
     "tracks": [
       { "n": 1, "title": "Nutshell", "duration": "4:57" },
@@ -154,7 +154,7 @@
     "label": "Virgin/EMI",
     "producers": ["Nick Raskulinecz", "Alice in Chains"],
     "length": "54:12",
-    "cover": "/img/albums/black-gives-way-to-blue.jpg",
+    "colors": { "bg": "#1b2740", "fg": "#e9edf3", "accent": "#c0303a" },
     "description": "Перший альбом за 14 років і перший із Вільямом ДюВаллом. Заголовна пісня — присвята Лейну Стейлі; у ній на фортепіано грає Елтон Джон.",
     "tracks": [
       { "n": 1, "title": "All Secrets Known", "duration": "4:42" },
@@ -179,7 +179,7 @@
     "label": "Capitol",
     "producers": ["Nick Raskulinecz", "Alice in Chains"],
     "length": "67:16",
-    "cover": "/img/albums/the-devil-put-dinosaurs-here.jpg",
+    "colors": { "bg": "#e7e2d8", "fg": "#161616", "accent": "#a3241f" },
     "description": "П'ятий студійний альбом. Дебютував на 2-му місці Billboard 200; сингли «Hollow» і «Stone» очолили чарт Mainstream Rock.",
     "tracks": [
       { "n": 1, "title": "Hollow", "duration": "5:43" },
@@ -205,7 +205,7 @@
     "label": "BMG",
     "producers": ["Nick Raskulinecz", "Alice in Chains"],
     "length": "53:21",
-    "cover": "/img/albums/rainier-fog.jpg",
+    "colors": { "bg": "#cfd6d8", "fg": "#263033", "accent": "#5f7177" },
     "description": "Шостий і на сьогодні останній студійний альбом. Частину записали в Сіетлі, вперше з 1995 року. Назва — відсилка до гори Ренір. У 2019 році номінований на «Греммі» як найкращий рок-альбом.",
     "tracks": [
       { "n": 1, "title": "The One You Know", "duration": "4:49" },
