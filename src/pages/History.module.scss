@@ -1,0 +1,102 @@
+@use '../styles/tokens' as *;
+
+.lead {
+  font-size: var(--step-1);
+  line-height: 1.5;
+  max-width: 46ch;
+}
+
+.timeline,
+.events {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.timeline {
+  margin-top: 2.5rem;
+  max-width: 62rem;
+}
+
+.year {
+  display: grid;
+
+  @include above($bp-menu) {
+    grid-template-columns: 11rem minmax(0, 1fr);
+  }
+}
+
+.yearLabel {
+  margin: 0;
+  padding: 0 0 0.5rem;
+  font-size: clamp(var(--step-3), 5vw, var(--step-4));
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--basalt);
+
+  @include above($bp-menu) {
+    position: sticky;
+    top: 1rem;
+    align-self: start;
+    padding: 0.15rem 1.5rem 0 0;
+    text-align: right;
+  }
+}
+
+.events {
+  position: relative;
+  padding: 0.25rem 0 2.75rem 1.75rem;
+  border-left: 2px solid var(--basalt);
+
+  @include above($bp-menu) {
+    padding-left: 2.25rem;
+  }
+}
+
+.year:last-child .events {
+  padding-bottom: 0.5rem;
+  border-image: linear-gradient(var(--basalt) 70%, transparent) 1;
+}
+
+.event {
+  position: relative;
+
+  & + & {
+    margin-top: 2rem;
+  }
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0.45rem;
+    left: calc(-1.75rem - 7px);
+    width: 12px;
+    height: 12px;
+    border: 2px solid var(--basalt);
+    border-radius: 50%;
+    background: var(--sodium);
+
+    @include above($bp-menu) {
+      left: calc(-2.25rem - 7px);
+    }
+  }
+}
+
+.date {
+  display: block;
+  font-size: var(--step--1);
+  color: var(--text-muted);
+}
+
+.title {
+  margin: 0.15rem 0 0.4rem;
+  font-size: var(--step-1);
+  font-weight: 700;
+}
+
+.text {
+  margin: 0;
+  max-width: 62ch;
+}
