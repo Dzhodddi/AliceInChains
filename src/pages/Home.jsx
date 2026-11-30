@@ -1,5 +1,6 @@
 import { Link } from 'react-router'
 import useJson from '../hooks/useJson.js'
+import DataState from '../components/DataState.jsx'
 import AlbumCover from '../components/AlbumCover.jsx'
 import { ALBUM_TYPES } from '../albumTypes.js'
 import styles from './Home.module.scss'
@@ -16,7 +17,7 @@ function latest(albums) {
 }
 
 function Home() {
-  const { data: band, loading, error } = useJson('/data/band.json')
+  const { data: band, loading, error, reload } = useJson('/data/band.json')
   const { data: albums } = useJson('/data/albums.json')
   const album = albums?.length ? latest(albums) : null
 
@@ -24,12 +25,13 @@ function Home() {
     <>
       <h1 className={styles.title}>Фан-сайт Alice in Chains</h1>
 
-      {loading && <p role="status">Завантажуємо інформацію про гурт…</p>}
-      {error && (
-        <p role="alert">
-          Не вдалося завантажити інформацію про гурт ({error.message}). Перевірте з’єднання й оновіть сторінку.
-        </p>
-      )}
+      <DataState
+        loading={loading}
+        error={error}
+        loadingText="Завантажуємо інформацію про гурт…"
+        errorText="Не вдалося завантажити інформацію про гурт"
+        onRetry={reload}
+      />
 
       {band && (
         <>

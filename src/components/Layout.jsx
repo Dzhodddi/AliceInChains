@@ -5,6 +5,7 @@ import { BreadcrumbLabelContext } from '../breadcrumbLabel.js'
 import HeroSlider from './HeroSlider.jsx'
 import MainMenu from './MainMenu.jsx'
 import Breadcrumbs from './Breadcrumbs.jsx'
+import ErrorBoundary from './ErrorBoundary.jsx'
 import styles from './Layout.module.scss'
 
 function Layout() {
@@ -31,7 +32,9 @@ function Layout() {
         <div className={styles.inner}>
           <Breadcrumbs currentLabel={crumbLabel} />
           <BreadcrumbLabelContext value={setCrumbLabel}>
-            <Outlet />
+            <ErrorBoundary key={pathname}>
+              <Outlet />
+            </ErrorBoundary>
           </BreadcrumbLabelContext>
         </div>
         <footer className={styles.footer}>

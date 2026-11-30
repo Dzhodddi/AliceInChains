@@ -1,6 +1,7 @@
 import { useRef } from 'react'
 import { Link } from 'react-router'
 import useJson from '../hooks/useJson.js'
+import DataState from '../components/DataState.jsx'
 import useListControls from '../hooks/useListControls.js'
 import AlbumCover from '../components/AlbumCover.jsx'
 import Pagination from '../components/Pagination.jsx'
@@ -32,7 +33,7 @@ function matchedTrack(album, query) {
 }
 
 function Discography() {
-  const { data: albums, loading, error } = useJson('/data/albums.json')
+  const { data: albums, loading, error, reload } = useJson('/data/albums.json')
   const list = useListControls(albums, { searchText, filters: FILTERS, sorts: SORTS })
   const resultsRef = useRef(null)
 
@@ -49,12 +50,13 @@ function Discography() {
       <h1>Дискографія</h1>
       <p>Студійні альбоми, міні-альбоми та концертний запис гурту з 1990 по 2018 рік.</p>
 
-      {loading && <p role="status">Завантажуємо альбоми…</p>}
-      {error && (
-        <p role="alert">
-          Не вдалося завантажити дискографію ({error.message}). Перевірте з’єднання й оновіть сторінку.
-        </p>
-      )}
+      <DataState
+        loading={loading}
+        error={error}
+        loadingText="Завантажуємо альбоми…"
+        errorText="Не вдалося завантажити дискографію"
+        onRetry={reload}
+      />
 
       {albums && (
         <>

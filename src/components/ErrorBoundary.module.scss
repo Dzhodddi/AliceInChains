@@ -1,0 +1,30 @@
+.fallback {
+  max-width: 46rem;
+}
+
+:global(#root) > .fallback {
+  padding: 2rem var(--gutter);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+  margin-top: 1.25rem;
+}
+
+.reload {
+  min-height: 2.75rem;
+  padding: 0.4rem 1.1rem;
+  border: 2px solid var(--basalt);
+  border-radius: 0;
+  background: var(--basalt);
+  color: var(--mist);
+  font-weight: 600;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--basalt-soft);
+  }
+}
