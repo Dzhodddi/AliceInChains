@@ -2,10 +2,12 @@ import { Link, useLocation } from 'react-router'
 import { findTrail } from '../navigation.js'
 import styles from './Breadcrumbs.module.scss'
 
-function Breadcrumbs() {
+function Breadcrumbs({ currentLabel }) {
   const { pathname } = useLocation()
   const trail = findTrail(pathname)
   if (!trail) return null
+
+  if (currentLabel && !trail.at(-1).path) trail[trail.length - 1] = { label: currentLabel }
 
   return (
     <nav aria-label="Хлібні крихти" className={styles.breadcrumbs}>

@@ -8,7 +8,15 @@
     "active": true,
     "born": "1966-03-18",
     "died": null,
-    "photo": "/img/members/jerry-cantrell.jpg",
+    "photo": {
+      "src": "/img/members/jerry-cantrell-400.webp",
+      "src2x": "/img/members/jerry-cantrell-800.webp",
+      "color": "rgb(82 70 62)",
+      "author": "Stefan Brending (2eight)",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:2019_RiP_Alice_in_Chains_-_Jerry_Cantrell_-_by_2eight_-_8SC0327.jpg"
+    },
     "bio": "Засновник гурту, головний автор пісень і гітарист. Його впізнавані важкі рифи та вокальні гармонії зі Стейлі, а згодом із ДюВаллом, стали фірмовим звучанням Alice in Chains. Паралельно випускає сольні альбоми."
   },
   {
@@ -20,7 +28,15 @@
     "active": true,
     "born": "1966-05-27",
     "died": null,
-    "photo": "/img/members/sean-kinney.jpg",
+    "photo": {
+      "src": "/img/members/sean-kinney-400.webp",
+      "src2x": "/img/members/sean-kinney-800.webp",
+      "color": "rgb(89 78 80)",
+      "author": "Stefan Brending (2eight)",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:2019_RiP_Alice_in_Chains_-_Sean_Kinney_-_by_2eight_-_8SC0219.jpg"
+    },
     "bio": "Барабанщик і один із засновників гурту. Грає в усіх складах Alice in Chains від 1987 року."
   },
   {
@@ -32,7 +48,15 @@
     "active": true,
     "born": "1966-05-14",
     "died": null,
-    "photo": "/img/members/mike-inez.jpg",
+    "photo": {
+      "src": "/img/members/mike-inez-400.webp",
+      "src2x": "/img/members/mike-inez-800.webp",
+      "color": "rgb(96 82 76)",
+      "author": "Stefan Brending (2eight)",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:2019_RiP_Alice_in_Chains_-_Mike_Inez_-_by_2eight_-_8SC0248.jpg"
+    },
     "bio": "До Alice in Chains грав в Ozzy Osbourne. Приєднався на початку 1993 року, замінивши Майка Старра. Дебютував на EP «Jar of Flies»."
   },
   {
@@ -44,7 +68,15 @@
     "active": true,
     "born": "1967-09-06",
     "died": null,
-    "photo": "/img/members/william-duvall.jpg",
+    "photo": {
+      "src": "/img/members/william-duvall-400.webp",
+      "src2x": "/img/members/william-duvall-800.webp",
+      "color": "rgb(60 56 56)",
+      "author": "Stefan Brending (2eight)",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:2019_RiP_Alice_in_Chains_-_William_DuVall_-_by_2eight_-_8SC0295.jpg"
+    },
     "bio": "Вокаліст гурту Comes with the Fall. Вперше виступив з Alice in Chains 10 березня 2006 року на шоу VH1 Decades Rock Live. Перший альбом з ним — «Black Gives Way to Blue» (2009)."
   },
   {
@@ -56,7 +88,15 @@
     "active": false,
     "born": "1967-08-22",
     "died": "2002-04-05",
-    "photo": "/img/members/layne-staley.jpg",
+    "photo": {
+      "src": "/img/members/layne-staley-400.webp",
+      "src2x": null,
+      "color": "rgb(89 111 119)",
+      "author": "Невідомий автор",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Layne_Staley_July_2,_1989.jpg"
+    },
     "bio": "Оригінальний вокаліст із неповторним потужним і надривним голосом. Назва гурту походить від його попереднього колективу Alice N' Chains. Багато років боровся із залежністю. Тіло знайшли 19 квітня 2002 року; ймовірна дата смерті — 5 квітня."
   },
   {
@@ -68,7 +108,15 @@
     "active": false,
     "born": "1966-04-04",
     "died": "2011-03-08",
-    "photo": "/img/members/mike-starr.jpg",
+    "photo": {
+      "src": "/img/members/mike-starr-400.webp",
+      "src2x": null,
+      "color": "rgb(101 101 101)",
+      "author": "Paul Hernandez",
+      "license": "Public domain",
+      "licenseUrl": null,
+      "source": "https://commons.wikimedia.org/wiki/File:Alice_in_Chains_(1988_promo_photo).jpg"
+    },
     "bio": "Перший басист гурту. Грав на «Facelift», «Sap» і «Dirt». Залишив гурт у січні 1993 року під час туру на підтримку «Dirt»."
   }
 ]
