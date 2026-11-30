@@ -1,6 +1,7 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Outlet, useLocation } from 'react-router'
 import { navigation } from '../navigation.js'
+import { BreadcrumbLabelContext } from '../breadcrumbLabel.js'
 import HeroSlider from './HeroSlider.jsx'
 import MainMenu from './MainMenu.jsx'
 import Breadcrumbs from './Breadcrumbs.jsx'
@@ -9,6 +10,7 @@ import styles from './Layout.module.scss'
 function Layout() {
   const { pathname } = useLocation()
   const contentRef = useRef(null)
+  const [crumbLabel, setCrumbLabel] = useState(null)
 
   useEffect(() => {
     contentRef.current?.scrollTo(0, 0)
@@ -27,8 +29,10 @@ function Layout() {
 
       <main id="content" ref={contentRef} className={styles.content} tabIndex={-1}>
         <div className={styles.inner}>
-          <Breadcrumbs />
-          <Outlet />
+          <Breadcrumbs currentLabel={crumbLabel} />
+          <BreadcrumbLabelContext value={setCrumbLabel}>
+            <Outlet />
+          </BreadcrumbLabelContext>
         </div>
         <footer className={styles.footer}>
           <p>Неофіційний фан-сайт Alice in Chains. Фото з Wikimedia Commons під вільними ліцензіями.</p>
