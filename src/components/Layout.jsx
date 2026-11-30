@@ -35,7 +35,7 @@ function Layout() {
           </BreadcrumbLabelContext>
         </div>
         <footer className={styles.footer}>
-          <p>Неофіційний фан-сайт Alice in Chains. Фото з Wikimedia Commons під вільними ліцензіями.</p>
+          <p>Фан-сайт Alice in Chains. Фото з Wikimedia Commons під вільними ліцензіями.</p>
         </footer>
       </main>
     </>
