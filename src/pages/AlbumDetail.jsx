@@ -1,5 +1,6 @@
 import { Link, useParams } from 'react-router'
 import useJson from '../hooks/useJson.js'
+import DataState from '../components/DataState.jsx'
 import { useBreadcrumbLabel } from '../breadcrumbLabel.js'
 import AlbumCover from '../components/AlbumCover.jsx'
 import { ALBUM_TYPES } from '../albumTypes.js'
@@ -15,19 +16,29 @@ function formatDate(date) {
 
 function AlbumDetail() {
   const { id } = useParams()
-  const { data: albums, loading, error } = useJson('/data/albums.json')
+  const { data: albums, loading, error, reload } = useJson('/data/albums.json')
   const album = albums?.find((item) => item.id === id)
-  useBreadcrumbLabel(album?.title)
+  useBreadcrumbLabel(album?.title ?? (albums ? 'Не знайдено' : null))
 
-  if (loading) return <p role="status">Завантажуємо альбом…</p>
-  if (error) {
+  if (loading || error) {
     return (
-      <p role="alert">
-        Не вдалося завантажити альбом ({error.message}). Перевірте з’єднання й оновіть сторінку.
-      </p>
+      <DataState
+        loading={loading}
+        error={error}
+        loadingText="Завантажуємо альбом…"
+        errorText="Не вдалося завантажити альбом"
+        onRetry={reload}
+      />
     )
   }
-  if (!album) return <NotFound />
+  if (!album) {
+    return (
+      <NotFound
+        title="Альбом не знайдено"
+        text="Такого запису немає в дискографії. Подивіться всі альбоми на сторінці «Дискографія»."
+      />
+    )
+  }
 
   return (
     <article className={styles.album}>

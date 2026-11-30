@@ -1,5 +1,6 @@
 import { Link } from 'react-router'
 import useJson from '../hooks/useJson.js'
+import DataState from '../components/DataState.jsx'
 import styles from './Members.module.scss'
 
 const EAGER_CARDS = 2
@@ -30,7 +31,7 @@ function MemberCard({ member, eager }) {
 }
 
 function Members() {
-  const { data: members, loading, error } = useJson('/data/members.json')
+  const { data: members, loading, error, reload } = useJson('/data/members.json')
   const current = members?.filter((member) => member.active) ?? []
   const former = members?.filter((member) => !member.active) ?? []
 
@@ -39,12 +40,13 @@ function Members() {
       <h1>Учасники</h1>
       <p>Хто грав в Alice in Chains від заснування 1987 року до сьогодні.</p>
 
-      {loading && <p role="status">Завантажуємо учасників…</p>}
-      {error && (
-        <p role="alert">
-          Не вдалося завантажити учасників ({error.message}). Перевірте з’єднання й оновіть сторінку.
-        </p>
-      )}
+      <DataState
+        loading={loading}
+        error={error}
+        loadingText="Завантажуємо учасників…"
+        errorText="Не вдалося завантажити учасників"
+        onRetry={reload}
+      />
 
       {members && (
         <>

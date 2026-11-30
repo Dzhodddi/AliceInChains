@@ -1,5 +1,6 @@
 import { useMemo } from 'react'
 import useJson from '../hooks/useJson.js'
+import DataState from '../components/DataState.jsx'
 import styles from './History.module.scss'
 
 const dayMonth = new Intl.DateTimeFormat('uk', { day: 'numeric', month: 'long' })
@@ -21,7 +22,7 @@ function groupByYear(events) {
 }
 
 function History() {
-  const { data: events, loading, error } = useJson('/data/timeline.json')
+  const { data: events, loading, error, reload } = useJson('/data/timeline.json')
   const years = useMemo(() => (events ? groupByYear(events) : []), [events])
 
   return (
@@ -32,12 +33,13 @@ function History() {
         в житті гурту.
       </p>
 
-      {loading && <p role="status">Завантажуємо історію гурту…</p>}
-      {error && (
-        <p role="alert">
-          Не вдалося завантажити історію ({error.message}). Перевірте з’єднання й оновіть сторінку.
-        </p>
-      )}
+      <DataState
+        loading={loading}
+        error={error}
+        loadingText="Завантажуємо історію гурту…"
+        errorText="Не вдалося завантажити історію"
+        onRetry={reload}
+      />
 
       {events && (
         <ol className={styles.timeline}>

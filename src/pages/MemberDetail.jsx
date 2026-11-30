@@ -1,5 +1,6 @@
 import { Link, useParams } from 'react-router'
 import useJson from '../hooks/useJson.js'
+import DataState from '../components/DataState.jsx'
 import { useBreadcrumbLabel } from '../breadcrumbLabel.js'
 import NotFound from './NotFound.jsx'
 import styles from './MemberDetail.module.scss'
@@ -13,19 +14,29 @@ function formatDate(date) {
 
 function MemberDetail() {
   const { id } = useParams()
-  const { data: members, loading, error } = useJson('/data/members.json')
+  const { data: members, loading, error, reload } = useJson('/data/members.json')
   const member = members?.find((item) => item.id === id)
-  useBreadcrumbLabel(member?.nameUk)
+  useBreadcrumbLabel(member?.nameUk ?? (members ? 'Не знайдено' : null))
 
-  if (loading) return <p role="status">Завантажуємо учасника…</p>
-  if (error) {
+  if (loading || error) {
     return (
-      <p role="alert">
-        Не вдалося завантажити дані про учасника ({error.message}). Перевірте з’єднання й оновіть сторінку.
-      </p>
+      <DataState
+        loading={loading}
+        error={error}
+        loadingText="Завантажуємо учасника…"
+        errorText="Не вдалося завантажити дані про учасника"
+        onRetry={reload}
+      />
     )
   }
-  if (!member) return <NotFound />
+  if (!member) {
+    return (
+      <NotFound
+        title="Учасника не знайдено"
+        text="Такого учасника немає в нашому списку. Подивіться весь склад на сторінці «Учасники»."
+      />
+    )
+  }
 
   const { photo } = member
 

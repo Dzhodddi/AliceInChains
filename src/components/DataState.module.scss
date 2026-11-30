@@ -1,0 +1,32 @@
+.loading {
+  margin-top: 2rem;
+  color: var(--text-muted);
+}
+
+.error {
+  max-width: 46rem;
+  margin-top: 2rem;
+  padding: 1rem 1.25rem;
+  border-left: 4px solid var(--sodium);
+  background: var(--mist);
+
+  p {
+    margin: 0;
+  }
+}
+
+.retry {
+  margin-top: 0.85rem;
+  min-height: 2.75rem;
+  padding: 0.4rem 1.1rem;
+  border: 2px solid var(--basalt);
+  border-radius: 0;
+  background: var(--basalt);
+  color: var(--mist);
+  font-weight: 600;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--basalt-soft);
+  }
+}

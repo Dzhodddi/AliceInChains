@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react'
 import useJson from '../hooks/useJson.js'
+import DataState from '../components/DataState.jsx'
 import useListControls from '../hooks/useListControls.js'
 import Lightbox from '../components/Lightbox.jsx'
 import Pagination from '../components/Pagination.jsx'
@@ -23,7 +24,7 @@ const FILTERS = { year: (photo) => photo.year }
 const searchText = (photo) => `${photo.caption} ${photo.author}`
 
 function Gallery() {
-  const { data: photos, loading, error } = useJson('/data/gallery.json')
+  const { data: photos, loading, error, reload } = useJson('/data/gallery.json')
   const list = useListControls(photos, { searchText, filters: FILTERS, sorts: SORTS })
   const [index, setIndex] = useState(null)
   const resultsRef = useRef(null)
@@ -39,12 +40,13 @@ function Gallery() {
       <h1>Галерея</h1>
       <p>Концерти й промо-фото гурту з 1988 по 2023 рік. Натисніть на фото, щоб відкрити його повністю.</p>
 
-      {loading && <p role="status">Завантажуємо фото…</p>}
-      {error && (
-        <p role="alert">
-          Не вдалося завантажити галерею ({error.message}). Перевірте з’єднання й оновіть сторінку.
-        </p>
-      )}
+      <DataState
+        loading={loading}
+        error={error}
+        loadingText="Завантажуємо фото…"
+        errorText="Не вдалося завантажити галерею"
+        onRetry={reload}
+      />
 
       {photos && (
         <>
