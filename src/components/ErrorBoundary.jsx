@@ -1,7 +1,6 @@
 import { Component } from 'react'
 import styles from './ErrorBoundary.module.scss'
 
-// React only catches render errors in class components; hooks have no equivalent yet
 class ErrorBoundary extends Component {
   state = { error: null }
 
