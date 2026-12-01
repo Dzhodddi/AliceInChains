@@ -18,17 +18,27 @@ function latest(albums) {
 
 function Home() {
   const { data: band, loading, error, reload } = useJson('/data/band.json')
-  const { data: albums } = useJson('/data/albums.json')
+  const { data: albums, loading: albumsLoading } = useJson('/data/albums.json')
   const album = albums?.length ? latest(albums) : null
+
+  // everything below the title waits for both files, otherwise the blocks arriving later push the sections list down (CLS)
+  if (loading || albumsLoading) {
+    return (
+      <>
+        <h1 className={styles.title}>Фан-сайт Alice in Chains</h1>
+        <div className={styles.pending}>
+          <DataState loading loadingText="Завантажуємо інформацію про гурт…" />
+        </div>
+      </>
+    )
+  }
 
   return (
     <>
       <h1 className={styles.title}>Фан-сайт Alice in Chains</h1>
 
       <DataState
-        loading={loading}
         error={error}
-        loadingText="Завантажуємо інформацію про гурт…"
         errorText="Не вдалося завантажити інформацію про гурт"
         onRetry={reload}
       />

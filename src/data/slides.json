@@ -3,30 +3,35 @@
     "id": "uproar-2013",
     "caption": "Фестиваль Uproar, 2013",
     "src": "/img/slides/uproar-2013-1600.webp",
+    "srcMedium": "/img/slides/uproar-2013-1200.webp",
     "srcSmall": "/img/slides/uproar-2013-800.webp"
   },
   {
     "id": "sonisphere-2014",
     "caption": "Фестиваль Sonisphere, Велика Британія, 2014",
     "src": "/img/slides/sonisphere-2014-1600.webp",
+    "srcMedium": "/img/slides/sonisphere-2014-1200.webp",
     "srcSmall": "/img/slides/sonisphere-2014-800.webp"
   },
   {
     "id": "leeds-2018",
     "caption": "Лідс, Англія, 2018",
     "src": "/img/slides/leeds-2018-1600.webp",
+    "srcMedium": "/img/slides/leeds-2018-1200.webp",
     "srcSmall": "/img/slides/leeds-2018-800.webp"
   },
   {
     "id": "download-melbourne-2019",
     "caption": "Фестиваль Download, Мельбурн, 2019",
     "src": "/img/slides/download-melbourne-2019-1600.webp",
+    "srcMedium": "/img/slides/download-melbourne-2019-1200.webp",
     "srcSmall": "/img/slides/download-melbourne-2019-800.webp"
   },
   {
     "id": "kansas-city-2023",
     "caption": "Kauffman Stadium, Канзас-Сіті, 2023",
     "src": "/img/slides/kansas-city-2023-1600.webp",
+    "srcMedium": "/img/slides/kansas-city-2023-1200.webp",
     "srcSmall": "/img/slides/kansas-city-2023-800.webp"
   }
 ]

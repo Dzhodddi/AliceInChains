@@ -1,19 +1,21 @@
+import { lazy } from 'react'
 import { Navigate, Routes, Route } from 'react-router'
 import Layout from './components/Layout.jsx'
 import Home from './pages/Home.jsx'
-import History from './pages/History.jsx'
-import Members from './pages/Members.jsx'
-import MemberDetail from './pages/MemberDetail.jsx'
-import Discography from './pages/Discography.jsx'
-import AlbumDetail from './pages/AlbumDetail.jsx'
-import Gallery from './pages/Gallery.jsx'
-import Shop from './pages/Shop.jsx'
-import ShopMerch from './pages/ShopMerch.jsx'
-import ShopTickets from './pages/ShopTickets.jsx'
-import ShopAlbums from './pages/ShopAlbums.jsx'
-import Cart from './pages/Cart.jsx'
-import Contacts from './pages/Contacts.jsx'
-import NotFound from './pages/NotFound.jsx'
+
+const History = lazy(() => import('./pages/History.jsx'))
+const Members = lazy(() => import('./pages/Members.jsx'))
+const MemberDetail = lazy(() => import('./pages/MemberDetail.jsx'))
+const Discography = lazy(() => import('./pages/Discography.jsx'))
+const AlbumDetail = lazy(() => import('./pages/AlbumDetail.jsx'))
+const Gallery = lazy(() => import('./pages/Gallery.jsx'))
+const Shop = lazy(() => import('./pages/Shop.jsx'))
+const ShopMerch = lazy(() => import('./pages/ShopMerch.jsx'))
+const ShopTickets = lazy(() => import('./pages/ShopTickets.jsx'))
+const ShopAlbums = lazy(() => import('./pages/ShopAlbums.jsx'))
+const Cart = lazy(() => import('./pages/Cart.jsx'))
+const Contacts = lazy(() => import('./pages/Contacts.jsx'))
+const NotFound = lazy(() => import('./pages/NotFound.jsx'))
 
 function App() {
   return (
