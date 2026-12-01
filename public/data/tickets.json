@@ -1,0 +1,14 @@
+[
+  { "id": "kyiv-2027-03-14", "date": "2027-03-14T19:00", "city": "Київ", "country": "Україна", "venue": "Палац спорту", "price": 2400, "soldOut": false },
+  { "id": "lviv-2027-03-16", "date": "2027-03-16T19:00", "city": "Львів", "country": "Україна", "venue": "Арена Львів", "price": 2100, "soldOut": false },
+  { "id": "warsaw-2027-03-19", "date": "2027-03-19T20:00", "city": "Варшава", "country": "Польща", "venue": "Torwar", "price": 3200, "soldOut": true },
+  { "id": "prague-2027-03-21", "date": "2027-03-21T20:00", "city": "Прага", "country": "Чехія", "venue": "Forum Karlín", "price": 3100, "soldOut": false },
+  { "id": "vienna-2027-03-23", "date": "2027-03-23T20:00", "city": "Відень", "country": "Австрія", "venue": "Gasometer", "price": 3400, "soldOut": false },
+  { "id": "berlin-2027-03-26", "date": "2027-03-26T20:00", "city": "Берлін", "country": "Німеччина", "venue": "Columbiahalle", "price": 3500, "soldOut": false },
+  { "id": "amsterdam-2027-03-28", "date": "2027-03-28T20:00", "city": "Амстердам", "country": "Нідерланди", "venue": "AFAS Live", "price": 3600, "soldOut": true },
+  { "id": "london-2027-03-31", "date": "2027-03-31T19:30", "city": "Лондон", "country": "Велика Британія", "venue": "Eventim Apollo", "price": 3900, "soldOut": false },
+  { "id": "manchester-2027-04-02", "date": "2027-04-02T19:30", "city": "Манчестер", "country": "Велика Британія", "venue": "O2 Apollo", "price": 3500, "soldOut": false },
+  { "id": "paris-2027-04-05", "date": "2027-04-05T20:00", "city": "Париж", "country": "Франція", "venue": "Zénith", "price": 3700, "soldOut": false },
+  { "id": "milan-2027-04-08", "date": "2027-04-08T21:00", "city": "Мілан", "country": "Італія", "venue": "Alcatraz", "price": 3300, "soldOut": false },
+  { "id": "seattle-2027-05-15", "date": "2027-05-15T20:00", "city": "Сіетл", "country": "США", "venue": "Climate Pledge Arena", "price": 4800, "soldOut": false }
+]

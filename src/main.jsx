@@ -7,12 +7,15 @@ import '@fontsource/literata/600.css'
 import './styles/global.scss'
 import App from './App.jsx'
 import ErrorBoundary from './components/ErrorBoundary.jsx'
+import CartProvider from './cart/CartProvider.jsx'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <ErrorBoundary>
       <BrowserRouter>
-        <App />
+        <CartProvider>
+          <App />
+        </CartProvider>
       </BrowserRouter>
     </ErrorBoundary>
   </StrictMode>,

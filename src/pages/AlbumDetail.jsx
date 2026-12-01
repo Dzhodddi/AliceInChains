@@ -3,6 +3,7 @@ import useJson from '../hooks/useJson.js'
 import DataState from '../components/DataState.jsx'
 import { useBreadcrumbLabel } from '../breadcrumbLabel.js'
 import AlbumCover from '../components/AlbumCover.jsx'
+import BuyBox from '../components/BuyBox.jsx'
 import { ALBUM_TYPES } from '../albumTypes.js'
 import NotFound from './NotFound.jsx'
 import styles from './AlbumDetail.module.scss'
@@ -42,7 +43,17 @@ function AlbumDetail() {
 
   return (
     <article className={styles.album}>
-      <AlbumCover album={album} className={styles.cover} />
+      <div className={styles.side}>
+        <AlbumCover album={album} className={styles.cover} />
+        <BuyBox
+          key={album.id}
+          kind="album"
+          id={album.id}
+          title={album.title}
+          variants={album.formats}
+          variantLabel="Формат"
+        />
+      </div>
 
       <div className={styles.info}>
         <p className={styles.type}>{ALBUM_TYPES[album.type]}</p>
