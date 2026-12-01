@@ -18,6 +18,7 @@ function HeroSlider() {
   const [{ index, leaving }, setSlide] = useState({ index: 0, leaving: null })
   const [playing, setPlaying] = useState(null)
   const [paused, setPaused] = useState(false)
+  const [firstLoaded, setFirstLoaded] = useState(false)
   const reducedMotion = useSyncExternalStore(subscribeReducedMotion, getReducedMotion)
 
   const autoplay = playing ?? !reducedMotion
@@ -32,8 +33,10 @@ function HeroSlider() {
     return () => clearInterval(timer)
   }, [autoplay, paused])
 
+  // the next slide is mounted ahead of time for a smooth fade, but only after the first one has loaded,
+  // so it does not compete with the LCP image
   const next = (index + 1) % slides.length
-  const mounted = new Set([index, next, leaving])
+  const mounted = new Set([index, leaving, ...(firstLoaded ? [next] : [])])
 
   return (
     <section
@@ -53,12 +56,13 @@ function HeroSlider() {
               className={styles.slide}
               data-active={i === index}
               src={slide.src}
-              srcSet={`${slide.srcSmall} 800w, ${slide.src} 1600w`}
+              srcSet={`${slide.srcSmall} 800w, ${slide.srcMedium} 1200w, ${slide.src} 1600w`}
               sizes="100vw"
               width="1600"
               height="267"
               alt=""
               fetchPriority={i === index ? 'high' : 'low'}
+              onLoad={firstLoaded ? undefined : () => setFirstLoaded(true)}
             />
           ),
       )}

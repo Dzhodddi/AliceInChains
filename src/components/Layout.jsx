@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { Suspense, useEffect, useRef, useState } from 'react'
 import { Outlet, useLocation } from 'react-router'
 import { navigation } from '../navigation.js'
 import { BreadcrumbLabelContext } from '../breadcrumbLabel.js'
@@ -34,9 +34,12 @@ function Layout() {
         <div className={styles.inner}>
           <Breadcrumbs currentLabel={crumbLabel} />
           <BreadcrumbLabelContext value={setCrumbLabel}>
-            <ErrorBoundary key={pathname}>
-              <Outlet />
-            </ErrorBoundary>
+            {/* outside the keyed boundary, so during navigation the old page stays visible while the next one loads */}
+            <Suspense fallback={null}>
+              <ErrorBoundary key={pathname}>
+                <Outlet />
+              </ErrorBoundary>
+            </Suspense>
           </BreadcrumbLabelContext>
         </div>
         <footer className={styles.footer}>
