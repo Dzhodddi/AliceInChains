@@ -50,3 +50,19 @@ export const MenuIcon = (props) => (
     <path d="M4 7h16M4 12h16M4 17h16" />
   </Icon>
 )
+export const BagIcon = (props) => (
+  <Icon {...props}>
+    <path d="M5 8h14l-1.2 12H6.2z" />
+    <path d="M9 8V6.5a3 3 0 0 1 6 0V8" />
+  </Icon>
+)
+export const Minus = (props) => (
+  <Icon {...props}>
+    <path d="M5 12h14" />
+  </Icon>
+)
+export const Plus = (props) => (
+  <Icon {...props}>
+    <path d="M12 5v14M5 12h14" />
+  </Icon>
+)

@@ -1,0 +1,46 @@
+@use '../styles/tokens' as *;
+
+.link {
+  position: absolute;
+  right: calc((100% - min(100%, var(--content-width))) / 2 + var(--gutter));
+  bottom: 0;
+  z-index: 31;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  height: 44px;
+  color: var(--on-dark);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-decoration: none;
+
+  &:hover {
+    color: var(--mist);
+  }
+
+  @include above($bp-menu) {
+    height: 48px;
+  }
+}
+
+.active {
+  color: var(--mist);
+  box-shadow: inset 0 -3px 0 var(--sodium);
+}
+
+.count {
+  min-width: 1.5rem;
+  padding: 0.1rem 0.4rem;
+  border-radius: 1rem;
+  background: var(--sodium);
+  color: var(--basalt);
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.hidden {
+  @include visually-hidden;
+}
