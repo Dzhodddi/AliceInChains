@@ -1,3 +1,9 @@
+export const shopSections = [
+  { label: 'Мерч', path: '/shop/merch' },
+  { label: 'Квитки', path: '/shop/tickets' },
+  { label: 'Альбоми', path: '/shop/albums' },
+]
+
 export const navigation = [
   { label: 'Головна', path: '/' },
   {
@@ -15,6 +21,7 @@ export const navigation = [
     label: 'Медіа',
     children: [{ label: 'Галерея', path: '/gallery' }],
   },
+  { label: 'Магазин', children: shopSections },
 ]
 
 function decodeSegment(segment) {

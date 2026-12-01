@@ -1,0 +1,40 @@
+@use '../styles/tokens' as *;
+
+.form {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.add {
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border: 0;
+  background: var(--basalt);
+  color: var(--mist);
+  font-weight: 600;
+  cursor: pointer;
+
+  &:hover:not(:disabled) {
+    background: var(--sound);
+  }
+
+  &:disabled {
+    outline: 1px dashed currentColor;
+    outline-offset: -1px;
+    background: transparent;
+    color: var(--text-muted);
+    cursor: not-allowed;
+  }
+}
+
+.status {
+  min-height: 1.4em;
+  margin: 0;
+  font-size: var(--step--1);
+  line-height: 1.4;
+  color: var(--sound);
+}
+
+.hidden {
+  @include visually-hidden;
+}
