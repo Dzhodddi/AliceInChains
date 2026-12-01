@@ -1,3 +1,4 @@
+import { Link } from 'react-router'
 import useForm from '../hooks/useForm.js'
 import { DELIVERY, formatPrice } from '../cart/cartContext.js'
 import TextField from './TextField.jsx'
@@ -50,6 +51,12 @@ function CheckoutForm({ total, needsDelivery, hasTickets, onOrder }) {
             </label>
           ))}
         </fieldset>
+      )}
+
+      {needsDelivery && delivery.value === 'pickup' && (
+        <p className={styles.pickup}>
+          Адреса й години роботи каси — на сторінці <Link to="/contacts">«Контакти»</Link>.
+        </p>
       )}
 
       {needsDelivery && delivery.value === 'nova' && (

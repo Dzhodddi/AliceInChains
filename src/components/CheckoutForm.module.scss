@@ -60,6 +60,11 @@
   color: var(--text-muted);
 }
 
+.pickup {
+  margin: -0.4rem 0 0;
+  font-size: var(--step--1);
+}
+
 .row {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 8rem);
