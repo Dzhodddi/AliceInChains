@@ -21,7 +21,7 @@ export const navigation = [
     label: 'Медіа',
     children: [{ label: 'Галерея', path: '/gallery' }],
   },
-  { label: 'Магазин', children: shopSections },
+  { label: 'Магазин', children: [...shopSections, { label: 'Кошик', path: '/cart' }] },
 ]
 
 function decodeSegment(segment) {

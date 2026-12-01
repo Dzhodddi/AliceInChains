@@ -4,6 +4,7 @@ import { navigation } from '../navigation.js'
 import { BreadcrumbLabelContext } from '../breadcrumbLabel.js'
 import HeroSlider from './HeroSlider.jsx'
 import MainMenu from './MainMenu.jsx'
+import CartLink from './CartLink.jsx'
 import Breadcrumbs from './Breadcrumbs.jsx'
 import ErrorBoundary from './ErrorBoundary.jsx'
 import styles from './Layout.module.scss'
@@ -26,6 +27,7 @@ function Layout() {
       <header className={styles.top}>
         <HeroSlider />
         <MainMenu items={navigation} />
+        <CartLink />
       </header>
 
       <main id="content" ref={contentRef} className={styles.content} tabIndex={-1}>

@@ -10,6 +10,11 @@ export const itemKey = ({ kind, id, variant }) => [kind, id, variant].filter(Boo
 const priceFormat = new Intl.NumberFormat('uk-UA', { style: 'currency', currency: 'UAH', maximumFractionDigits: 0 })
 export const formatPrice = (value) => priceFormat.format(value)
 
+export const DELIVERY = {
+  nova: { label: 'Нова пошта', note: 'У відділення, 2–3 дні. Доставку оплачуєте перевізнику.' },
+  pickup: { label: 'Самовивіз у Києві', note: 'Безкоштовно, з офісу фан-клубу.' },
+}
+
 export function cartReducer(items, action) {
   switch (action.type) {
     case 'add': {

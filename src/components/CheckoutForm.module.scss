@@ -1,0 +1,89 @@
+@use '../styles/tokens' as *;
+
+.form {
+  display: grid;
+  gap: 1.1rem;
+  padding: 1.25rem;
+  border-top: 4px solid var(--sodium);
+  background: var(--mist);
+
+  h2 {
+    margin: 0;
+    font-size: var(--step-1);
+  }
+
+  input:not([type='radio']) {
+    background: #fff;
+  }
+}
+
+.delivery {
+  margin: 0;
+  padding: 0;
+  border: 0;
+
+  legend {
+    margin-bottom: 0.4rem;
+    padding: 0;
+    font-weight: 600;
+  }
+}
+
+.option {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0 0.6rem;
+  align-items: start;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid rgb(38 48 51 / 0.25);
+  cursor: pointer;
+
+  & + & {
+    margin-top: -1px;
+  }
+
+  &:has(input:checked) {
+    border-color: var(--basalt);
+    box-shadow: inset 3px 0 0 var(--basalt);
+    background: #fff;
+  }
+
+  input {
+    margin-top: 0.35rem;
+    accent-color: var(--basalt);
+  }
+}
+
+.note {
+  grid-column: 2;
+  font-size: var(--step--1);
+  color: var(--text-muted);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 8rem);
+  gap: 1rem;
+  align-items: start;
+}
+
+.submit {
+  min-height: 3rem;
+  padding: 0.5rem 1rem;
+  border: 0;
+  background: var(--basalt);
+  color: var(--mist);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--sound);
+  }
+}
+
+.payment {
+  margin: -0.4rem 0 0;
+  font-size: var(--step--1);
+  color: var(--text-muted);
+}

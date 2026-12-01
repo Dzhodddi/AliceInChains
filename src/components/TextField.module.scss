@@ -1,0 +1,51 @@
+.field {
+  display: grid;
+  gap: 0.3rem;
+  min-width: 0;
+
+  label {
+    font-weight: 600;
+  }
+
+  input,
+  textarea {
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0.5rem 0.75rem;
+    border: 0;
+    border-bottom: 2px solid var(--basalt);
+    border-radius: 0;
+    background: var(--mist);
+    color: var(--text);
+    font: inherit;
+
+    &:hover {
+      background: #fff;
+    }
+
+    &[aria-invalid='true'] {
+      border-bottom-color: #a3361f;
+      background: #fbf1ee;
+    }
+  }
+
+  textarea {
+    min-height: 8rem;
+    resize: vertical;
+  }
+}
+
+.hint,
+.error {
+  margin: 0;
+  font-size: var(--step--1);
+}
+
+.hint {
+  color: var(--text-muted);
+}
+
+.error {
+  color: #a3361f;
+  font-weight: 600;
+}
