@@ -1,0 +1,14 @@
+[
+  { "id": "tee-dirt", "title": "Футболка «Dirt»", "category": "clothes", "price": 890, "sizes": ["S", "M", "L", "XL", "XXL"], "colors": { "bg": "#cdb08a", "fg": "#2a1e14" }, "description": "Пісочна бавовняна футболка з назвою альбому на грудях." },
+  { "id": "tee-facelift", "title": "Футболка «Facelift»", "category": "clothes", "price": 890, "sizes": ["S", "M", "L", "XL"], "colors": { "bg": "#b8642a", "fg": "#1f1410" }, "description": "Теракотова футболка до 35-річчя дебютного альбому." },
+  { "id": "tee-rainier-fog", "title": "Футболка «Rainier Fog»", "category": "clothes", "price": 890, "sizes": ["S", "M", "L", "XL", "XXL"], "colors": { "bg": "#cfd6d8", "fg": "#263033" }, "description": "Світло-сіра футболка з силуетом гори Ренір." },
+  { "id": "longsleeve-jar", "title": "Лонгслів «Jar of Flies»", "category": "clothes", "price": 1190, "sizes": ["M", "L", "XL"], "colors": { "bg": "#2f2a1f", "fg": "#f0c75e" }, "description": "Темний лонгслів з жовтим принтом на рукаві." },
+  { "id": "hoodie-logo", "title": "Худі з логотипом", "category": "clothes", "price": 1990, "sizes": ["S", "M", "L", "XL", "XXL"], "colors": { "bg": "#263033", "fg": "#d6dad6" }, "description": "Тепле худі кольору базальту з вишитою назвою гурту." },
+  { "id": "beanie", "title": "Шапка-біні", "category": "clothes", "price": 590, "sizes": null, "colors": { "bg": "#1b2740", "fg": "#e9edf3" }, "description": "В'язана шапка з нашивкою, один розмір." },
+  { "id": "poster-unplugged", "title": "Постер «MTV Unplugged»", "category": "prints", "price": 450, "sizes": null, "colors": { "bg": "#151515", "fg": "#eeeeea" }, "description": "Чорно-білий постер A2 на щільному матовому папері." },
+  { "id": "poster-tour-2027", "title": "Постер туру 2027", "category": "prints", "price": 450, "sizes": null, "colors": { "bg": "#e3a72f", "fg": "#263033" }, "description": "Постер A2 зі списком усіх міст туру." },
+  { "id": "mug", "title": "Чашка «Them Bones»", "category": "accessories", "price": 390, "sizes": null, "colors": { "bg": "#e7e2d8", "fg": "#161616" }, "description": "Керамічна чашка на 350 мл." },
+  { "id": "patch-set", "title": "Набір нашивок", "category": "accessories", "price": 290, "sizes": null, "colors": { "bg": "#5d4a63", "fg": "#f0e6dc" }, "description": "Три вишиті нашивки з обкладинками альбомів." },
+  { "id": "picks", "title": "Медіатори, 6 штук", "category": "accessories", "price": 190, "sizes": null, "colors": { "bg": "#8c9a7b", "fg": "#1d2219" }, "description": "Медіатори середньої жорсткості, 0,73 мм." },
+  { "id": "tote", "title": "Сумка-шопер", "category": "accessories", "price": 490, "sizes": null, "colors": { "bg": "#d6dad6", "fg": "#1f5560" }, "description": "Бавовняний шопер з довгими ручками." }
+]
