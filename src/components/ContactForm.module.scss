@@ -1,0 +1,50 @@
+.panel {
+  display: grid;
+  gap: 1.1rem;
+  align-content: start;
+  padding: 1.25rem;
+  border-top: 4px solid var(--sodium);
+  background: var(--mist);
+
+  input,
+  textarea,
+  select {
+    background: #fff;
+  }
+
+  p {
+    margin: 0;
+  }
+
+  // the topic select comes from ListToolbar, whose small muted label would not match the other fields
+  div > label {
+    font-size: var(--step-0);
+    font-weight: 600;
+    color: var(--text);
+  }
+}
+
+.title {
+  margin: 0;
+  font-size: var(--step-1);
+
+  &:focus {
+    outline: none;
+  }
+}
+
+.submit,
+.again {
+  justify-self: start;
+  min-height: 3rem;
+  padding: 0.5rem 1.5rem;
+  border: 0;
+  background: var(--basalt);
+  color: var(--mist);
+  font-weight: 600;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--sound);
+  }
+}

@@ -12,6 +12,7 @@ import ShopMerch from './pages/ShopMerch.jsx'
 import ShopTickets from './pages/ShopTickets.jsx'
 import ShopAlbums from './pages/ShopAlbums.jsx'
 import Cart from './pages/Cart.jsx'
+import Contacts from './pages/Contacts.jsx'
 import NotFound from './pages/NotFound.jsx'
 
 function App() {
@@ -32,6 +33,7 @@ function App() {
           <Route path="albums" element={<ShopAlbums />} />
         </Route>
         <Route path="cart" element={<Cart />} />
+        <Route path="contacts" element={<Contacts />} />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>

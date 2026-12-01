@@ -34,7 +34,9 @@ function useForm(initialValues, validate) {
     setSubmitted(false)
   }
 
-  return { values, field, handleSubmit, reset }
+  const setValue = (name, value) => setValues((prev) => ({ ...prev, [name]: value }))
+
+  return { values, field, setValue, handleSubmit, reset }
 }
 
 export default useForm

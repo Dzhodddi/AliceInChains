@@ -12,7 +12,7 @@ export const formatPrice = (value) => priceFormat.format(value)
 
 export const DELIVERY = {
   nova: { label: 'Нова пошта', note: 'У відділення, 2–3 дні. Доставку оплачуєте перевізнику.' },
-  pickup: { label: 'Самовивіз у Києві', note: 'Безкоштовно, з офісу фан-клубу.' },
+  pickup: { label: 'Самовивіз у Києві', note: 'Безкоштовно, у касі біля Палацу спорту.' },
 }
 
 export function cartReducer(items, action) {
